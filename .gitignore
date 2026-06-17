@@ -1,0 +1,18 @@
+node_modules/
+main.js
+main.js.map
+# data.json holds the bearer token in plaintext — never commit it.
+data.json
+*.log
+.DS_Store
+
+# Personal verification harnesses (reference my own vault/box paths) — not shipped.
+test/dryrun.ts
+test/merge_test.ts
+server/test_local.py
+server/_deploy_patch.py
+__pycache__/
+*.pyc
+# Data-dependent harnesses (need a local koreader library) — not for CI.
+test/sidecar_parity_test.ts
+test/local_source_test.ts

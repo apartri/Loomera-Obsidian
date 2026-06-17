@@ -1,0 +1,9 @@
+{
+  "id": "loomera-koreader-sync",
+  "name": "Loomera KOReader Sync",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.4",
+  "description": "Pull KOReader highlights and notes from the Loomera server and merge them into KOReader/Highlights, preserving your inline [[wikilinks]] and notes.",
+  "author": "alex",
+  "isDesktopOnly": true
+}

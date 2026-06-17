@@ -1,0 +1,26 @@
+{
+  "name": "loomera-koreader-sync",
+  "version": "1.0.0",
+  "description": "Pull KOReader highlights from the Loomera server into Obsidian, preserving inline edits.",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+    "typecheck": "tsc -noEmit -skipLibCheck"
+  },
+  "keywords": [
+    "obsidian",
+    "koreader",
+    "highlights"
+  ],
+  "author": "alex",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "builtin-modules": "^3.3.0",
+    "esbuild": "^0.20.2",
+    "obsidian": "^1.4.11",
+    "tslib": "^2.6.2",
+    "typescript": "^5.4.5"
+  }
+}
