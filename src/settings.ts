@@ -122,6 +122,16 @@ export class LoomeraSyncSettingTab extends PluginSettingTab {
           }),
       );
 
+    new Setting(containerEl)
+      .setName("Mimic KOReader highlight style")
+      .setDesc("Render NEW highlights in their KOReader colour and drawer (lighten = colored highlight, underscore = underline, strikeout, invert). Affects newly-synced highlights only; existing notes are left as-is.")
+      .addToggle((tg) =>
+        tg.setValue(this.plugin.settings.mimicKoreaderStyle).onChange(async (v) => {
+          this.plugin.settings.mimicKoreaderStyle = v;
+          await this.plugin.saveSettings();
+        }),
+      );
+
     // --- actions ---
     new Setting(containerEl)
       .setName("Actions")

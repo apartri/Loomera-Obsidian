@@ -93,7 +93,7 @@ export function mergeBody(
   for (const h of news) {
     const a = anchorFromServer(h);
     const showChapter = !!h.chapter && h.chapter !== prevChapter;
-    renderedNew.push(renderBlock(h, a, showChapter, patterns, settings.enableAutolink));
+    renderedNew.push(renderBlock(h, a, showChapter, patterns, settings.enableAutolink, settings.mimicKoreaderStyle));
     if (h.chapter) prevChapter = h.chapter;
     if ((h.note || "").trim()) addedNotes += 1;
     if (h.kind === "highlight") highlightCount += 1;

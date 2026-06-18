@@ -64,6 +64,9 @@ export interface LoomeraSettings {
   intervalMinutes: number;
   enableAutolink: boolean;
   minAutolinkTermLen: number;
+  /** When true, render NEW highlight quotes with their KOReader color + drawer
+   *  (lighten = colored highlight, underscore = underline, strikeout, invert). */
+  mimicKoreaderStyle: boolean;
   includeBookmarks: boolean;
   /** When true, a matched (on-disk) block MAY have its marker scalars refreshed. Default OFF. */
   updateMetadataOnMatch: boolean;
@@ -85,6 +88,7 @@ export const DEFAULT_SETTINGS: LoomeraSettings = {
   intervalMinutes: 180,
   enableAutolink: true,
   minAutolinkTermLen: 4,
+  mimicKoreaderStyle: false,
   includeBookmarks: true,
   updateMetadataOnMatch: false,
   pruneDeleted: false,

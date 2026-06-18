@@ -214,6 +214,46 @@ export function autolinkProse(text: string, patterns: TermPattern[]): string {
     .join("\n");
 }
 
+// ---------------------------------------------------------------- KOReader style
+
+// KOReader highlight colors -> "R,G,B". Backgrounds use a translucent version so
+// the text stays readable in both light and dark Obsidian themes.
+const KO_COLORS: Record<string, string> = {
+  red: "244,67,54", orange: "255,145,0", yellow: "255,214,0",
+  green: "76,175,80", olive: "175,180,43", cyan: "0,188,212",
+  blue: "33,150,243", purple: "156,39,176", gray: "150,150,150", grey: "150,150,150",
+};
+function koRgb(color: string): string {
+  return KO_COLORS[(color || "").toLowerCase()] || KO_COLORS.yellow;
+}
+
+/** Wrap one paragraph of quote text to mimic a KOReader highlight's color + drawer.
+ *  Uses inline HTML so Obsidian's reading view shows the colour (and still renders
+ *  any inline [[links]] inside it). */
+function styleParagraph(p: string, color: string, drawer: string): string {
+  const rgb = koRgb(color);
+  switch ((drawer || "lighten").toLowerCase()) {
+    case "underscore":
+    case "underline":
+      return `<span style="border-bottom:0.14em solid rgb(${rgb})">${p}</span>`;
+    case "strikeout":
+    case "strikethrough":
+      return `<span style="text-decoration:line-through;text-decoration-color:rgb(${rgb})">${p}</span>`;
+    case "invert":
+      return `<mark style="background-color:rgb(${rgb});color:#fff">${p}</mark>`;
+    default: // "lighten" — a translucent highlighter
+      return `<mark style="background-color:rgba(${rgb},0.4)">${p}</mark>`;
+  }
+}
+
+/** Apply KOReader styling per paragraph (blank-line separated), leaving blanks alone. */
+export function styleQuote(text: string, color: string, drawer: string): string {
+  return text
+    .split("\n\n")
+    .map((p) => (p.trim() ? styleParagraph(p, color, drawer) : p))
+    .join("\n\n");
+}
+
 // ----------------------------------------------------------------- render block
 
 /** Render a fresh block for a NEW highlight. Existing blocks are never re-rendered. */
@@ -223,12 +263,17 @@ export function renderBlock(
   showChapter: boolean,
   patterns: TermPattern[],
   enableAutolink: boolean,
+  mimicStyle = false,
 ): string {
   const lines: string[] = [renderMarker(h, anchor)];
   if (showChapter && h.chapter) lines.push(`## ${h.chapter}`);
   lines.push(`_Page ${h.pageno} • ${formatDate(h.datetime)}_`);
   let quote = (h.text || "").replace(/\s+$/, "");
   if (enableAutolink) quote = autolinkProse(quote, patterns);
+  // Style only real highlights (they carry a color/pos); bookmarks stay plain.
+  if (mimicStyle && h.kind !== "bookmark" && (h.color || h.pos0)) {
+    quote = styleQuote(quote, h.color, h.drawer);
+  }
   lines.push(quote);
   const note = (h.note || "").trim();
   if (note) {
